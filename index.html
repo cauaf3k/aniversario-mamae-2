@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Aniversário Mamãe ❤️</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ff4f8b">
+<link rel="icon" href="./imagens/icone.png">
+</head>
+<body>
+<div id="loader">
+    <h1>❤️</h1>
+    <h2>Preparando uma surpresa...</h2>
+</div>
+
+<section id="inicio">
+    <h1>Feliz Aniversário<br>Mamãe ❤️</h1>
+    <p>26 de Julho • 36 anos</p>
+    <button id="entrar">Abrir Presente 🎁</button>
+</section>
+
+<div id="mensagem" style="display:none;">
+    <h1>Feliz Aniversário, Mamãe! ❤️</h1>
+    <h2>26 de Julho • 36 anos 🎂</h2>
+    <p style="margin-top:25px;font-size:22px;">
+        “Muitas mulheres procederam virtuosamente,
+        mas tu a todas és superior.”
+    </p>
+    <h3 style="margin-top:15px;">Provérbios 31:29</h3>
+    <button id="continuar">Continuar a surpresa ❤️</button>
+</div>
+
+<div id="contador-area" style="display:none;">
+    <h1>⏳ Há quanto tempo você ilumina a minha vida</h1>
+    <p>Desde 10 de dezembro de 2010</p>
+    <div id="contador">
+        <div><strong id="anos">0</strong><span>anos</span></div>
+        <div><strong id="meses">0</strong><span>meses</span></div>
+        <div><strong id="dias">0</strong><span>dias</span></div>
+        <div><strong id="horas">0</strong><span>horas</span></div>
+    </div>
+    <p>Cada dia ao seu lado é um presente de Deus. ❤️</p>
+    <button id="ver-historia">Ver nossa história 📸</button>
+</div>
+
+<div id="album-area" style="display:none;">
+    <h1>📖 Nossa História</h1>
+    <p class="subtitulo-album">Cada foto guarda um pedacinho da nossa história.</p>
+    <div class="album">
+        <img id="foto-album" src="./imagens/foto1.jpg" alt="Nossa história">
+        <p id="frase-album">Foi aqui que nossa história começou. ❤️</p>
+    </div>
+    <div class="botoes-album">
+        <button id="foto-anterior">⬅️ Anterior</button>
+        <button id="proxima-foto">Próxima ➡️</button>
+    </div>
+    <button id="ler-carta" style="display:none;">Ler minha carta 💌</button>
+</div>
+
+<div id="carta-area" style="display:none;">
+    <h1>💌 Uma carta para você</h1>
+    <div id="papel">
+        <p id="texto-carta"></p>
+        <button id="abrir-final" style="display:none;">🎁 Abrir meu último presente</button>
+    </div>
+</div>
+
+<div id="final-area" style="display:none;">
+    <div class="presente-final">🎁</div>
+    <h1>Feliz Aniversário, Mamãe! ❤️</h1>
+    <p class="mensagem-final">
+        Mamãe, obrigado por ser meu porto seguro,
+        minha inspiração e o maior presente que Deus me deu.
+        Se eu pudesse escolher uma mãe em todas as vidas,
+        escolheria você em todas elas.
+        Eu te amo infinitamente. ❤️
+    </p>
+    <div class="versiculo-final">
+        “O Senhor te abençoe e te guarde; o Senhor faça resplandecer o seu rosto sobre ti e tenha misericórdia de ti; o Senhor sobre ti levante o seu rosto e te dê a paz.”
+        <br><br><strong>Números 6:24–26</strong>
+    </div>
+</div>
+
+<audio id="musica" preload="auto" loop>
+    <source src="./audio/naohaoutrolugar.mp3" type="audio/mpeg">
+</audio>
+<script src="script.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("service-worker.js").catch(console.error));
+}
+</script>
+</body>
+</html>

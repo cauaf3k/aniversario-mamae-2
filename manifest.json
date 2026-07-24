@@ -1,0 +1,12 @@
+{
+  "name": "Feliz Aniversário Mamãe",
+  "short_name": "Presente Mamãe",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ff79a8",
+  "theme_color": "#ff4f8b",
+  "icons": [
+    {"src":"./imagens/icone.png","sizes":"192x192","type":"image/png"},
+    {"src":"./imagens/icone-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}

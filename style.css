@@ -1,0 +1,87 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html{min-height:100%;background:#ff79a8}
+body{
+    min-height:100vh;
+    font-family:Georgia,"Times New Roman",serif;
+    background:
+      radial-gradient(circle at 15% 20%,rgba(255,255,255,.32),transparent 28%),
+      radial-gradient(circle at 85% 15%,rgba(255,255,255,.20),transparent 24%),
+      linear-gradient(145deg,#ff8db5 0%,#ff5f98 48%,#ec397a 100%);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow-x:hidden;
+    color:white;
+    padding:18px;
+}
+body::before,body::after{
+    content:"";position:fixed;border-radius:50%;filter:blur(2px);pointer-events:none
+}
+body::before{width:220px;height:220px;background:rgba(255,255,255,.12);top:-70px;right:-60px}
+body::after{width:270px;height:270px;background:rgba(129,0,55,.08);bottom:-100px;left:-90px}
+button{
+    width:auto;max-width:100%;border:0;border-radius:999px;padding:15px 28px;
+    background:white;color:#e83d79;font-weight:700;font-size:17px;cursor:pointer;
+    box-shadow:0 10px 24px rgba(110,0,50,.24);transition:.2s transform,.2s box-shadow
+}
+button:active{transform:scale(.97)}
+#loader{
+    position:fixed;inset:0;z-index:10000;background:linear-gradient(145deg,#ff8db5,#ec397a);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    animation:sumirLoader .8s ease 1.2s forwards
+}
+#loader h1{font-size:72px;animation:pulsar 1s infinite}
+#loader h2{font-size:22px;margin-top:14px}
+@keyframes sumirLoader{to{opacity:0;visibility:hidden}}
+@keyframes aparecer{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+#inicio,#mensagem,#contador-area,#album-area,#carta-area,#final-area{
+    width:100%;max-width:650px;text-align:center;color:white;padding:30px 22px;animation:aparecer 1s
+}
+#inicio h1,#mensagem h1,#final-area h1{font-size:clamp(38px,9vw,58px);line-height:1.12;text-shadow:0 4px 14px rgba(100,0,45,.25)}
+#inicio p{font-size:20px;margin:20px 0 28px}
+#mensagem h2{font-size:23px;margin-top:12px}
+#mensagem p{line-height:1.6}
+#mensagem button{margin-top:26px}
+#contador-area h1{font-size:32px;line-height:1.3;margin-bottom:15px}
+#contador-area p{font-size:18px;margin:20px 0}
+#contador{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin:30px 0}
+#contador div{background:rgba(255,255,255,.25);padding:20px 10px;border-radius:20px;box-shadow:0 8px 20px rgba(110,0,50,.15);backdrop-filter:blur(8px)}
+#contador strong{display:block;font-size:34px}
+#contador span{display:block;margin-top:5px}
+#ver-historia{margin-top:20px}
+#album-area h1{font-size:36px;margin-bottom:10px}
+.subtitulo-album{font-size:18px;margin-bottom:25px}
+.album{background:rgba(255,255,255,.28);padding:18px;border-radius:25px;box-shadow:0 15px 35px rgba(100,0,50,.25);backdrop-filter:blur(10px)}
+#foto-album{width:100%;max-height:420px;object-fit:cover;border-radius:18px;display:block;animation:virarPagina .7s ease}
+#frase-album{font-size:20px;line-height:1.5;margin-top:18px;min-height:60px}
+.botoes-album{display:flex;justify-content:center;gap:12px;margin-top:22px}
+.botoes-album button{padding:14px 18px;font-size:15px}
+#ler-carta{margin-top:25px}
+@keyframes virarPagina{from{opacity:0;transform:rotateY(70deg) scale(.9)}to{opacity:1;transform:rotateY(0) scale(1)}}
+#carta-area{max-width:700px;margin:auto}
+#carta-area h1{font-size:38px}
+#papel{margin-top:30px;background:#fffdf8;color:#4b3d43;padding:30px;border-radius:20px;text-align:left;line-height:1.8;box-shadow:0 15px 35px rgba(0,0,0,.2);background-image:linear-gradient(rgba(236,57,122,.06) 1px,transparent 1px);background-size:100% 34px}
+#texto-carta{white-space:pre-line;font-size:18px;min-height:220px}
+#abrir-final{display:block;margin:30px auto 0;background:#ff4f8b;color:white;box-shadow:0 8px 20px rgba(255,79,139,.35)}
+#final-area{padding:40px 20px}
+.presente-final{font-size:90px;margin-bottom:20px;animation:pulsar 1.5s infinite}
+.mensagem-final{font-size:20px;line-height:1.8;margin:30px 0}
+.versiculo-final{background:rgba(255,255,255,.2);padding:20px;border-radius:20px;backdrop-filter:blur(8px);font-size:18px;line-height:1.6}
+@keyframes pulsar{0%{transform:scale(1)}50%{transform:scale(1.15)}100%{transform:scale(1)}}
+.coracao-flutuante{position:fixed;bottom:-40px;font-size:26px;z-index:9999;pointer-events:none;animation:subirCoracao 5s linear forwards}
+@keyframes subirCoracao{0%{transform:translateY(0) scale(.8);opacity:1}100%{transform:translateY(-110vh) scale(1.3);opacity:0}}
+.confete{position:fixed;top:-30px;z-index:9999;pointer-events:none;animation:cairConfete 4s linear forwards}
+@keyframes cairConfete{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0}}
+.fogo{position:fixed;font-size:34px;z-index:9999;pointer-events:none;animation:explodir 1.5s ease-out forwards}
+@keyframes explodir{0%{transform:scale(0);opacity:1}50%{transform:scale(1.5);opacity:1}100%{transform:scale(2.2);opacity:0}}
+.petala{position:fixed;top:-40px;z-index:9998;pointer-events:none;font-size:24px;animation:cairPetala 6s linear forwards}
+@keyframes cairPetala{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(110vh) rotate(540deg);opacity:0}}
+@media(max-width:420px){
+    body{padding:10px;align-items:flex-start;padding-top:42px}
+    #inicio,#mensagem,#contador-area,#album-area,#carta-area,#final-area{padding:24px 12px}
+    #album-area h1{font-size:30px}
+    #foto-album{max-height:360px}
+    .botoes-album{flex-direction:column}
+    .botoes-album button{width:100%}
+    #contador-area h1{font-size:27px}
+}
